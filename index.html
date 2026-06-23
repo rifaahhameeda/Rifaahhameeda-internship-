@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>React js project </title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Expense Analytics Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(-45deg,#0f172a,#1e293b,#312e81,#581c87);
+    background-size:400% 400%;
+    animation:bgMove 12s ease infinite;
+    overflow-x:hidden;
+    padding:20px;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Floating Icons */
+.money{
+    position:fixed;
+    color:white;
+    opacity:.12;
+    font-size:40px;
+    animation:floatUp 12s linear infinite;
+    z-index:0;
+}
+
+.money:nth-child(1){left:10%;animation-delay:0s;}
+.money:nth-child(2){left:30%;animation-delay:2s;}
+.money:nth-child(3){left:50%;animation-delay:4s;}
+.money:nth-child(4){left:70%;animation-delay:6s;}
+.money:nth-child(5){left:90%;animation-delay:8s;}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(100vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-150px) rotate(360deg);
+    }
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    position:relative;
+    z-index:10;
+}
+
+.header{
+    text-align:center;
+    color:white;
+    margin-bottom:25px;
+}
+
+.header h1{
+    font-size:2.5rem;
+}
+
+.header p{
+    opacity:.8;
+}
+
+.glass{
+    background:rgba(255,255,255,.1);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:25px;
+    box-shadow:0 8px 32px rgba(0,0,0,.3);
+}
+
+.form-box{
+    padding:25px;
+}
+
+form{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+}
+
+input,select{
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    outline:none;
+}
+
+button{
+    border:none;
+    border-radius:12px;
+    padding:14px;
+    cursor:pointer;
+    color:white;
+    font-weight:600;
+    background:linear-gradient(45deg,#00c853,#64dd17);
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin:25px 0;
+}
+
+.card{
+    padding:25px;
+    color:white;
+    text-align:center;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px) scale(1.03);
+}
+
+.income{
+    background:linear-gradient(135deg,#00c853,#69f0ae);
+}
+
+.expense{
+    background:linear-gradient(135deg,#ff1744,#ff8a80);
+}
+
+.balance{
+    background:linear-gradient(135deg,#2979ff,#40c4ff);
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+    font-size:2rem;
+    font-weight:bold;
+}
+
+.sections{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.section{
+    padding:20px;
+    color:white;
+}
+
+.section h2{
+    margin-bottom:15px;
+}
+
+ul{
+    list-style:none;
+}
+
+li{
+    background:rgba(255,255,255,.15);
+    margin-bottom:10px;
+    padding:12px;
+    border-radius:10px;
+    animation:slide .4s ease;
+}
+
+@keyframes slide{
+    from{
+        opacity:0;
+        transform:translateX(-20px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+.analytics-bar{
+    margin-bottom:15px;
+}
+
+.analytics-bar span{
+    display:block;
+    margin-bottom:5px;
+}
+
+.bar{
+    height:12px;
+    border-radius:20px;
+    background:rgba(255,255,255,.2);
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    background:linear-gradient(90deg,#00e5ff,#00ff95);
+}
+
+.popup{
+    position:fixed;
+    top:20px;
+    right:-350px;
+    background:#00c853;
+    color:white;
+    padding:15px 25px;
+    border-radius:10px;
+    transition:.5s;
+    z-index:1000;
+}
+
+.footer{
+    text-align:center;
+    color:white;
+    margin-top:25px;
+}
+
+.toggle{
+    position:fixed;
+    top:20px;
+    left:20px;
+    background:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:20px;
+    cursor:pointer;
+    z-index:999;
+}
+
+.dark{
+    background:#f4f4f4;
+    animation:none;
+}
+
+.dark .glass{
+    background:white;
+}
+
+.dark .header,
+.dark .section,
+.dark .footer{
+    color:#222;
+}
+
+@media(max-width:768px){
+    .sections{
+        grid-template-columns:1fr;
+    }
+
+    .header h1{
+        font-size:1.8rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<button class="toggle" onclick="toggleTheme()">🌙 Theme</button>
+
+<div class="money">₹</div>
+<div class="money">💰</div>
+<div class="money">₹</div>
+<div class="money">💵</div>
+<div class="money">₹</div>
+
+<div class="popup" id="popup">
+✅ Transaction Added Successfully
+</div>
+
+<div class="container">
+
+<div class="header">
+<h1>💰 Expense Analytics Dashboard</h1>
+<p>Track Income, Expenses & Financial Insights</p>
+</div>
+
+<div class="glass form-box">
+<form id="expenseForm">
+
+<input type="text" id="title" placeholder="Transaction Title" required>
+
+<input type="number" id="amount" placeholder="Amount" required>
+
+<select id="category" required>
+<option value="">Category</option>
+<option>Food</option>
+<option>Travel</option>
+<option>Shopping</option>
+<option>Bills</option>
+<option>Entertainment</option>
+<option>Education</option>
+<option>Others</option>
+</select>
+
+<select id="type">
+<option value="income">Income</option>
+<option value="expense">Expense</option>
+</select>
+
+<button>Add Transaction</button>
+
+</form>
+</div>
+
+<div class="cards">
+
+<div class="glass card income">
+<h3>Total Income</h3>
+<p id="income">₹0</p>
+</div>
+
+<div class="glass card expense">
+<h3>Total Expense</h3>
+<p id="expense">₹0</p>
+</div>
+
+<div class="glass card balance">
+<h3>Balance</h3>
+<p id="balance">₹0</p>
+</div>
+
+</div>
+
+<div class="sections">
+
+<div class="glass section">
+<h2>📋 Transaction History</h2>
+<ul id="transactionList"></ul>
+</div>
+
+<div class="glass section">
+<h2>📊 Expense Analytics</h2>
+<div id="analytics"></div>
+</div>
+
+</div>
+
+<div class="footer">
+<h3>Naan Mudhalvan Project 2026</h3>
+<p>Frontend Web Development</p>
+</div>
+
+</div>
+
+<script>
+const form=document.getElementById("expenseForm");
+const income=document.getElementById("income");
+const expense=document.getElementById("expense");
+const balance=document.getElementById("balance");
+
+const transactionList=document.getElementById("transactionList");
+const analytics=document.getElementById("analytics");
+
+let transactions=[];
+
+form.addEventListener("submit",e=>{
+e.preventDefault();
+
+const title=document.getElementById("title").value;
+const amount=Number(document.getElementById("amount").value);
+const category=document.getElementById("category").value;
+const type=document.getElementById("type").value;
+
+transactions.push({
+title,
+amount,
+category,
+type
+});
+
+updateDashboard();
+showPopup();
+form.reset();
+});
+
+function animateValue(element,end){
+let start=0;
+let duration=500;
+let step=Math.ceil(end/30);
+
+let counter=setInterval(()=>{
+start+=step;
+
+if(start>=end){
+start=end;
+clearInterval(counter);
+}
+
+element.innerText="₹"+start;
+},duration/30);
+}
+
+function updateDashboard(){
+
+let totalIncome=0;
+let totalExpense=0;
+let categoryTotals={};
+
+transactionList.innerHTML="";
+
+transactions.forEach(item=>{
+
+const li=document.createElement("li");
+
+li.innerHTML=`
+<strong>${item.title}</strong><br>
+₹${item.amount} - ${item.category}
+<span style="float:right;color:${item.type==="income"?"#00ff95":"#ff8a80"}">
+${item.type.toUpperCase()}
+</span>
+`;
+
+transactionList.appendChild(li);
+
+if(item.type==="income"){
+totalIncome+=item.amount;
+}else{
+totalExpense+=item.amount;
+
+categoryTotals[item.category]=
+(categoryTotals[item.category]||0)+item.amount;
+}
+});
+
+animateValue(income,totalIncome);
+animateValue(expense,totalExpense);
+animateValue(balance,totalIncome-totalExpense);
+
+analytics.innerHTML="";
+
+for(let cat in categoryTotals){
+
+const value=categoryTotals[cat];
+
+analytics.innerHTML+=`
+<div class="analytics-bar">
+<span>${cat} - ₹${value}</span>
+<div class="bar">
+<div class="fill" style="width:${Math.min(value/100,100)}%"></div>
+</div>
+</div>
+`;
+}
+}
+
+function showPopup(){
+const popup=document.getElementById("popup");
+
+popup.style.right="20px";
+
+setTimeout(()=>{
+popup.style.right="-350px";
+},2000);
+}
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
